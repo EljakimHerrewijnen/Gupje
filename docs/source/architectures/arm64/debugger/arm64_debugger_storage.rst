@@ -1,10 +1,46 @@
-**********************************
-Debugger Storage Overview on ARM64
-**********************************
-Overview of the storage setup on ARM64 for the debugger. To interact with this storage dump you can either dump the storage location and parse the entries or use the *utils/debugger/debugger_archs/arm64_processor_state.py* processor state, which is also passed as an argument in **GA_arm64_debugger**.
+==================================
+Debugger storage overview on ARM64
+==================================
 
-.. note:: All addresses below asume ``STORAGE_LOCATION`` + **Address**
+A register name, its saved value and its location in memory answer
+different questions. For example, ``X0`` names a general-purpose register.
+A saved copy of ``X0`` describes one moment in time. Later changes to the
+live register do not update that copy.
 
+One value, two views
+--------------------
+
+In AArch64, ``X0`` through ``X30`` are 64-bit general-purpose registers.
+The corresponding ``W`` names describe the low 32 bits of those registers.
+For example, if ``X0`` contains ``0x1122334455667788``, its ``W0`` view is
+``0x55667788``. There is only one value to account for.
+
+.. figure:: ../images/register-views.drawio.svg
+   :width: 100%
+   :alt: X0 spans bits 63 through 0. W0 spans bits 31 through 0 of the
+         same sample value, containing 0x55667788.
+
+   The numbers above the fields are bit positions within a register.
+   The table below uses byte offsets within a record.
+
+See Arm's `AArch64 register model <https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Armv8-A%20Instruction%20Set%20Architecture.pdf#page=12>`_
+for the relationship between the two views.
+
+Reading the existing table
+--------------------------
+
+The **Address** column gives hexadecimal byte offsets from the start
+of the storage area (``STORAGE_LOCATION``). The table mixes register
+fields, temporary storage and debugger bookkeeping.
+
+.. important::
+
+   This table records the historical layout. A named field does not
+   establish that the stub saves or restores it on every path. An entry
+   containing zero is inconclusive if its capture is unknown.
+
+For the distinction between the active stack pointer and the saved
+exception context, see :doc:`../aarch64_vbar`.
 
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | Address | Function               | Comment                                                                                |
@@ -87,7 +123,7 @@ Overview of the storage setup on ARM64 for the debugger. To interact with this s
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0x130   | VBAR_EL3               |                                                                                        |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x130   | VBAR_EL2               |                                                                                        |
+| 0x138   | VBAR_EL2               |                                                                                        |
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0x140   | VBAR_EL1               |                                                                                        |
 +---------+------------------------+----------------------------------------------------------------------------------------+
@@ -103,17 +139,17 @@ Overview of the storage setup on ARM64 for the debugger. To interact with this s
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0x170   | ELR_EL1                |                                                                                        |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x178   | SP_EL2                 |                                                                                        |
+| 0x178   | SP_EL2                 | EL2 stack pointer snapshot used when staging or restoring lower-EL execution           |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x180   | SP_EL1                 |                                                                                        |
+| 0x180   | SP_EL1                 | EL1 stack pointer snapshot used when entering or restoring EL1                         |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x188   | SP_EL0                 |                                                                                        |
+| 0x188   | SP_EL0                 | EL0 stack pointer snapshot                                                             |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x190   | SPSR_EL3               |                                                                                        |
+| 0x190   | SPSR_EL3               | Saved program status restored by ``ERET`` when returning from EL3 exceptions           |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x198   | SPSR_EL2               |                                                                                        |
+| 0x198   | SPSR_EL2               | Saved program status restored by ``ERET`` when returning from EL2 exceptions           |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-| 0x1a0   | SPSR_EL1               |                                                                                        |
+| 0x1a0   | SPSR_EL1               | Saved program status restored by ``ERET`` when returning from EL1 exceptions           |
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0x1a8   | MAIR_EL3               |                                                                                        |
 +---------+------------------------+----------------------------------------------------------------------------------------+
@@ -133,7 +169,7 @@ Overview of the storage setup on ARM64 for the debugger. To interact with this s
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0x1e8   | VTTBR_EL2              |                                                                                        |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-|         |                        |                                                                                        |
+| 0x1f0   | HCR_EL2                | Hypervisor Configuration Register snapshot for EL2 transitions                         |
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0xfc0   | DBG_SETUP_JUMP         | ``DEBUGGER`` Set to 0x77 to jump to ``DBG_SETUP_JUMP_ADDRESS`` and when DEVICE_SETUP=1 |
 +---------+------------------------+----------------------------------------------------------------------------------------+
@@ -151,7 +187,3 @@ Overview of the storage setup on ARM64 for the debugger. To interact with this s
 +---------+------------------------+----------------------------------------------------------------------------------------+
 | 0xff8   | JUMP_ADDR              | ``DEBUGGER`` Memory location that instructs the debugger where to jump to              |
 +---------+------------------------+----------------------------------------------------------------------------------------+
-
-.. note:: This memory segment is still being updated to add registers
-
-When ``DBG_CONT_EXEC`` is set to **0x777** the debugger will not enter the debugger_main address, but instead restore the original processor state and jump into ``DBG_JUMP_TO``. This allows the debugger to be run without user interaction.

@@ -2,8 +2,27 @@
 Raspberry Pi 4
 ==============
 
-The Raspberry Pi 4 is a single-board computer developed by the ``Raspberry Pi Foundation``. It is freely available and requires no exploit to run code on it. 
-On top of that it is well supported in ``Qemu``, making this the cheapest and easiest target for gupje.
+The Raspberry Pi target includes examples for studying ARM64 processor
+state in QEMU. The examples below describe the emulated environment.
+
+.. _rpi4-arm64-examples:
+
+ARM64 examples
+--------------
+
+The examples live under ``devices/rpi4_gupje/examples/``. The available
+directories depend on the Raspberry Pi submodule revision.
+
+* :ref:`rpi4-arm64-paging` explains what the ``CODE`` and ``UART0`` rows
+  in ``arm64_paging`` say about memory regions.
+* :ref:`rpi4-arm64-exception-stepper` uses a mock service to explain
+  why two stops at the same exception level can belong to different
+  components.
+
+Gupje pins revision ``ed44e830``, which includes ``arm64_paging`` and
+``arm64_stepper``. The latter is the ordinary stepping example.
+The separate ``arm64_exception_stepper`` directory is present in the
+newer Raspberry Pi revision ``b6919694`` and absent from the pinned one.
 
 Code
 ----

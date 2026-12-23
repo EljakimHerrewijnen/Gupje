@@ -1,61 +1,118 @@
-**********************
-Vector Tables in ARM64
-**********************
-A lot of this documentation can also be found in the `ARM SMC calling convention documentation <https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwitkfqjqNz5AhUJHuwKHZ3vAj4QFnoECBMQAQ&url=https%3A%2F%2Fdocumentation-service.arm.com%2Fstatic%2F5f8ea482f86e16515cdbe3c6%3Ftoken%3D&usg=AOvVaw3QI7Lwrcg6B3BmQ5syZV70>`_
+.. _Vector tables in ARM64:
 
-Vector Exception Levels
-=======================
+=================
+Exception context
+=================
 
-In ARM64 each there is a Vector table for each Exception level, except for EL0. So, in practice there is a Vector table for:
+At a stop inside an exception handler, the current program counter and
+the saved return address can both be correct and point to different
+code. They describe different moments.
 
-    * EL3 ``Secure Monitor Call (SMC)``
-    * EL2 ``Hyper Visor Call (HVC)``
-    * EL1 ``Super Visor Call (SVC)``
+.. _Vector exception levels:
 
-Documentation about this can be found in `the ARM documentation <https://developer.arm.com/documentation/100933/0100/AArch64-exception-vector-table>`_
+Exception levels
+----------------
 
-.. image:: images/vector_table/vector_table_arm64.png
+An exception level describes the privilege of the code running on a
+processor. A common arrangement uses EL0 for an application, EL1 for
+the operating system, EL2 for a hypervisor and EL3 for a monitor.
+The set of implemented levels and the roles assigned to them vary.
 
-This vector table can be allocated and filled for each of the vector tables described above.
+.. _Setting the vector base address:
+.. _Debugger VBAR implementation:
 
-Setting the Vector Base Address
-===============================
-To set the location of this vector table a call ``MSR`` call can be done to ``VBAR_ELX`` which will write an address to that register. When an execption call is executed, this address is fetched and execution will move to that page, with the corresponding Execption Level(EL)
+An exception can stay at the same level or move execution to a higher
+one. The processor selects a vector at the destination level. The vector
+base address register (VBAR) identifies the start of the table. The
+table contains multiple entry points.
 
-ARM SMC Calling Convention
-==========================
-When doing an SMC call in arm64 a synchronous exception is generated that is handled by the secure monitor in EL3. 
-The SMC call can be in both 32 and 64 bit mode, depending on various bits in the instruction. 
-For most phones this will be in 64 bit mode. 
+What the processor saves
+------------------------
 
-When doing a SMC call, the register ``ELR_ELn`` is updated to show the location of where the call came from. 
-This is the address after the call where the exception came from. When doing an ``ERET`` instruction this value is written to the ``PC``.
+In the :ref:`example on the ARM64 page <arm64-exception-level-stepping>`,
+the application runs at EL0 and the handler runs at EL1. Consider the
+moment the handler begins, before any further exceptions.
 
-Stack Pointers
-**************
-Each Exception Level has its own stack pointers. The registers for these are:
+.. list-table::
+   :header-rows: 1
 
-* SP_EL0
-* SP_EL1
-* SP_EL2
-* SP_EL3
+   * - Register
+     - Meaning at that moment
+   * - ``CurrentEL``
+     - The processor is executing at EL1.
+   * - ``SPSR_EL1``
+     - The saved processor status describes the interrupted EL0 context.
+   * - ``ELR_EL1``
+     - The exception return address is B in this example. Its architectural
+       meaning depends on the type of exception.
 
-``SP_EL3`` is innacessible in EL3, to read it you need to read the ``SP``.
+The suffix on the saved registers identifies the level that **took**
+the exception. In this example, a register ending in ``_EL1`` holds
+information about EL0. The return address alone does not identify the
+instruction that caused an exception.
 
-****************************
-Debugger VBAR Implementation
-****************************
+The processor saves the return address and status on exception entry.
+Software is responsible for preserving general-purpose registers.
+A later exception at the same level can replace the earlier saved
+context.
 
-.. caution:: Docs are incomplete!
+.. _rpi4-arm64-exception-stepper:
 
+Raspberry Pi exception stepper
+------------------------------
 
-The debugger uses a SMC call to insert a breakpoint at any address. When a SMC call is thrown the processor jumps to the address pointed to in the ``VBAR_EL3`` register. 
-This register **has to** point to the debugger. 
-The debugger will first store all the registers in the storage location, overwrite the stack pointer and send the hello message ``b'GiAs'`` to the host. 
+The ``arm64_exception_stepper`` example pairs the host's
+``ARM64ExceptionStepper`` with a mock trusted execution environment
+(TEE) in QEMU. The example models a kernel asking a service for a
+result. Its kernel and mock TEE both run at EL1. The example also
+has an EL2 handler.
 
-An overview of what is happening when a SMC call is dan can be seen below:
+This makes two stops at EL1 interesting. They could belong to the same
+component, or one could belong to the kernel and the other to the
+service. The exception level alone cannot distinguish the two.
 
-.. image:: images/vector_table/smc_handling_arm64.jpg
+.. list-table::
+   :header-rows: 1
 
-.. warning:: Currently register X15 gets corrupted when an SMC call is handled.
+   * - Observation
+     - What it tells you
+   * - A stop at EL1
+     - The level is known. Identifying the component also requires
+       knowing which code contains the reported PC.
+   * - A stop in the EL2 handler
+     - The handler was visible at that point. The request might still
+       be in progress.
+   * - The kernel receives the expected result
+     - The mock service answered correctly. Intermediate stops may
+       still be absent from the trace.
 
+The mock uses names such as *secure monitor* to describe software roles.
+A successful response in QEMU does not demonstrate hardware isolation
+or a change of security state on a physical Raspberry Pi.
+
+See :ref:`rpi4-arm64-examples` for the difference between the ordinary
+stepper and the exception example.
+
+Stack pointers
+--------------
+
+``SP`` denotes the active stack pointer. A name such as ``SP_EL0`` denotes
+a particular stack pointer register. Code at a higher level can use
+``SP_EL0``, so the current EL alone does not identify the active stack.
+
+Gupje's existing storage description names ``SP_EL0``, ``SP_EL1`` and
+``SP_EL2`` separately from ``SP``. The same record also has fields for
+``SPSR_EL1``, ``SPSR_EL2`` and ``SPSR_EL3``. Treat each saved status as
+belonging to its own exception context. The three fields do not form
+a chronological history.
+
+.. _ARM SMC calling convention:
+
+.. warning::
+
+   Earlier Gupje documentation reports that handling a secure monitor
+   call (SMC) can clobber ``X15``. Preservation of that register on this
+   path has not been verified here.
+
+Arm's `Exception model <https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Exception%20model.pdf#page=13>`_
+explains the architectural state saved on exception entry.

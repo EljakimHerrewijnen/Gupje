@@ -1,0 +1,54 @@
+<mxfile host="Electron">
+  <diagram id="register" name="Two views of one register">
+    <mxGraphModel background="#ffffff" grid="1" gridSize="10" page="0" pageWidth="570" pageHeight="220" arrows="0" connect="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="xLabel" parent="1" vertex="1" value="X0 · 64 bits" style="text;html=0;strokeColor=none;fillColor=none;fontSize=23;fontStyle=1;fontColor=#19394d;align=center;verticalAlign=middle;">
+          <mxGeometry x="185" y="0" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="xSpan" parent="1" edge="1" style="endArrow=none;rounded=0;strokeWidth=1.5;strokeColor=#274b5d;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="15" y="55" as="sourcePoint"/>
+            <mxPoint x="555" y="55" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="15" y="40"/>
+              <mxPoint x="555" y="40"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bit63" parent="1" vertex="1" value="63" style="text;html=0;strokeColor=none;fillColor=none;fontSize=21;fontColor=#19394d;align=left;verticalAlign=middle;">
+          <mxGeometry x="13" y="54" width="52" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="bit32" parent="1" vertex="1" value="32" style="text;html=0;strokeColor=none;fillColor=none;fontSize=21;fontColor=#19394d;align=right;verticalAlign=middle;">
+          <mxGeometry x="226" y="54" width="52" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="bit31" parent="1" vertex="1" value="31" style="text;html=0;strokeColor=none;fillColor=none;fontSize=21;fontColor=#19394d;align=left;verticalAlign=middle;">
+          <mxGeometry x="292" y="54" width="52" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="bit0" parent="1" vertex="1" value="0" style="text;html=0;strokeColor=none;fillColor=none;fontSize=21;fontColor=#19394d;align=right;verticalAlign=middle;">
+          <mxGeometry x="505" y="54" width="52" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="upper" parent="1" vertex="1" value="0x11223344" style="rounded=0;html=0;fontSize=26;fontFamily=Courier New;fontColor=#19394d;strokeColor=#608ebc;fillColor=#dae8fc;strokeWidth=1.5;">
+          <mxGeometry x="15" y="85" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lower" parent="1" vertex="1" value="0x55667788" style="rounded=0;html=0;fontSize=26;fontFamily=Courier New;fontColor=#19394d;strokeColor=#669e63;fillColor=#d5e8d4;strokeWidth=1.5;">
+          <mxGeometry x="285" y="85" width="270" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="wSpan" parent="1" edge="1" style="endArrow=none;rounded=0;strokeWidth=1.5;strokeColor=#274b5d;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="154" as="sourcePoint"/>
+            <mxPoint x="555" y="154" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="285" y="169"/>
+              <mxPoint x="555" y="169"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wLabel" parent="1" vertex="1" value="W0 · 32 bits" style="text;html=0;strokeColor=none;fillColor=none;fontSize=23;fontStyle=1;fontColor=#19394d;align=center;verticalAlign=middle;">
+          <mxGeometry x="320" y="173" width="200" height="35" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

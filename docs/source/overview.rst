@@ -2,20 +2,39 @@
 Gupje overview
 ==============
 
-Gupje is a stub debugger that is designed to be minimal and requires 3 pages(0x1000) of data to be loaded on a target system.
-A high level overview of how the memory mapping for this works is shown below.
+Gupje helps you debug the boot flow of mobile phones and other complex
+systems. Its bare-metal debugger is designed to let you inspect processor
+state and control execution even as one boot stage hands off to the next.
+
+Suppose a phone stalls during boot. Did the bootloader fail before it
+handed over control, or did the next stage start and immediately stop?
+Both failures can look the same from the outside. Comparing register
+values on either side of the handoff can help tell them apart.
+
+In post-exploitation analysis, code execution on the device is already
+available. You may want to know whether a second stage loads, whether
+debugger access survives a transition through a monitor, or whether a
+patch takes effect at a later boot stage. Which debugging capabilities
+remain available depends on the target, its firmware and the boot stage.
+
+Host and device
+---------------
+
+A small, architecture-specific debugger stub runs on the device. A Python
+script on the host communicates with it through Ghidra Assistant. The
+diagram shows a three-page layout on the device, with one 4 KiB page
+(``0x1000`` bytes) each for the stub, saved processor state and stack.
 
 .. figure:: images/gupje_overview.drawio.svg
-
-.. note:: 
-
-    In the future the debugger will probably grow to 4 pages, to include an extra page for the debugger to use in custom functionality.
+   :alt: A host script communicates through Ghidra Assistant with the
+         debugger stub on the device, alongside its storage and stack.
 
 
 Inner workings
 --------------
 
-When the debugger is entered it will save the state of the processor into it's storage page. This is done in assembly and is architecture dependent.
+When the debugger takes control, architecture-specific assembly code saves
+the processor state in the storage page.
 
 .. figure:: images/debugger_storage.drawio.svg
 

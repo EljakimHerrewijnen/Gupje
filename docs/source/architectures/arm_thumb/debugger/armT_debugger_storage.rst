@@ -73,7 +73,7 @@ ARM in thumb mode has low and high registers. The low registers are R0-R7 and th
 The high registers can not be directly accessed in thumb mode. The ``LDR`` and ``STR`` can not be used for accessing the high registers.
 The ``MOV`` register however can be used to access these registers, which is enough for the debugger to use these registers.
 
-.. code-block:: assembly
+.. code-block:: text
     :caption: Accessing high registers in thumb mode and branch to it.
 
     ldr r2, =addr_debugger_main

@@ -1,0 +1,116 @@
+{% extends "basic/layout.html" %}
+{% set home = pagename == root_doc %}
+{% set contents = toctree(maxdepth=1 if home else 2, collapse=True, titles_only=True, includehidden=True) %}
+
+{% block htmltitle %}
+  {% if home %}<title>{{ docstitle|e }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
+{% block extrahead %}
+  {% if home %}<meta name="description" content="{{ meta.description|e }}">{% endif %}
+  <link rel="icon" href="{{ pathto('_static/guppy.svg', 1) }}">
+  <script src="{{ pathto('_static/sonar.js', 1) }}"></script>
+{% endblock %}
+{% block relbar1 %}{% endblock %}
+{% block relbar2 %}{% endblock %}
+
+{% macro navigation() %}
+  <a class="home-link" href="{{ pathto(root_doc) }}">{{ _('Documentation') }}</a>
+  {{ contents }}
+{% endmacro %}
+
+{% block header %}
+  <a class="skip" href="#main">{{ _('Skip to content') }}</a>
+  <header class="masthead">
+    <div class="wrap">
+      {% if not home %}
+      <details class="menu">
+        <summary aria-label="{{ _('Navigation') }}">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="{{ _('Main') }}">{{ navigation() }}</nav>
+      </details>
+      {% endif %}
+      <a class="brand" href="{{ pathto(root_doc) }}">
+        <img src="{{ pathto('_static/guppy.svg', 1) }}" alt="" width="50" height="32">
+        {{ project|e }} <span>{{ _('Documentation') }}</span>
+      </a>
+      {% if pagename != 'search' and hasdoc('search') %}
+      <form class="find" role="search" action="{{ pathto('search') }}">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="{{ _('Search docs') }}" aria-label="{{ _('Search docs') }}" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      {% endif %}
+      {% if theme_repository %}
+      <a class="repository" href="{{ theme_repository|e }}">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      {% endif %}
+      <button class="appearance" type="button" aria-label="{{ _('Dark mode') }}" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+{% endblock %}
+
+{% block content %}
+  {% if home %}
+  <main id="main" role="main" class="landing">
+    <div class="cover">
+      <div class="wrap">
+        <div class="water" aria-hidden="true">
+          <img src="{{ pathto('_static/guppy.svg', 1) }}" alt="">
+        </div>
+        <div class="intro" id="gupje-architecture-based-debugger">
+          <h1 id="gupje">{{ project|e }}</h1>
+          <p>{{ meta.description|e }}</p>
+          {% if hasdoc('getting_started') %}
+          <a class="start" href="{{ pathto('getting_started') }}">Get started <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <nav class="directory wrap" aria-label="{{ _('Documentation') }}">{{ contents }}</nav>
+  </main>
+  {% else %}
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="{{ _('Main') }}">{{ navigation() }}</nav>
+    <div>
+      {% if display_toc %}
+      <details class="sections">
+        <summary>{{ _('On this page') }}</summary>
+        {{ toc }}
+      </details>
+      {% endif %}
+      <main id="main" role="main">
+        <div class="body">{% block body %}{% endblock %}</div>
+      </main>
+      {% if prev or next %}
+      <nav class="pager" aria-label="{{ _('Related pages') }}">
+        {% if prev %}<a rel="prev" href="{{ prev.link|e }}"><small>← {{ _('Previous') }}</small>{{ project|e if prev.link == pathto(root_doc) else prev.title }}</a>{% endif %}
+        {% if next %}<a rel="next" href="{{ next.link|e }}"><small>{{ _('Next') }} →</small>{{ next.title }}</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+    {% if display_toc %}
+    <nav class="outline" aria-label="{{ _('On this page') }}">
+      <strong>{{ _('On this page') }}</strong>
+      {{ toc }}
+    </nav>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  <footer>
+    <div class="wrap">
+      <span>{% if show_copyright %}{{ copyright_block() }}{% endif %}</span>
+      {% if not home and show_source and sourcename and has_source %}
+        <a href="{{ pathto('_sources/' + sourcename, 1) }}">{{ _('View page source') }}</a>
+      {% endif %}
+      {% if show_sphinx %}<span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>{% endif %}
+    </div>
+  </footer>
+{% endblock %}

@@ -1,29 +1,34 @@
 # Gupje
-Gupje is a bare metal architecture based stub debugger that helps in ``post-exploitation`` steps. Like booting a smartphone after RCE has been achieved. Gupje is also capable of doing ``hardware-in-the-middle`` approaches as well as keeping control over a device while it is booting, this is needed for reaching weird goals like hijacking ``trustzone``.
 
-Gupje currently supporting the following architectures:
+Gupje is a bare-metal debugger for mobile phones and other complex systems.
+It helps you [debug the boot flow](docs/source/overview.rst). The goal is
+to keep the debugger available across handoffs so you can inspect processor
+state and control execution from one boot stage to the next. The capabilities
+available at each stage depend on the device and its firmware.
 
-    * ARM64 (good support)
-    * ARM (minimal)
-    * ARM Thumb (decent support)
+## Architectures
 
-The goal is to add support to more targets while I work on them. Because I mainly work on phones this list will probably not grow a lot in the short term. But if you have an interesting target and preferably a way to get into it(RCE), let me know and I will look into it.
+- [ARM64](docs/source/architectures/arm64/index.rst)
+- [ARM](docs/source/architectures/arm/index.rst)
+- [ARM Thumb](docs/source/architectures/arm_thumb/index.rst)
+- [RISC-V](docs/source/architectures/riscv/index.rst)
 
-The only actual things the debugger can do is:
+## Debugger operations
 
-    * Send/Receive (needs to be implemented by the user)
-    * Read/Write *some* registers
+- Send and receive data through a user-provided transport.
+- Read and write a subset of the processor registers.
 
 These functions are enough for a processor to run. The code size of the debugger is currently smaller than 4096 bytes(depends a bit on user setup) but will probably grow to include 1 extra page to support custom functionality. Like dumping extra registers and more specific processor dependent code. 
 
 In the future it should also be possible to add fuzzing and same architecture rehosting for more advanced fuzzing. Once I find a project to implement this at least.
 
 ## Overview
-A simple overview of how Gupje is meant to be used can be seen below:
+
+A Python script on the host communicates with the debugger stub on the device through Ghidra Assistant.
 
 ![Simple Gupje Target](simple_device.drawio.svg)
 
-The user is responsible for gaining RCE and setting up Gupje. After this Gupje, along with the ``Ghidra-Assistant``, can be used to interact with the device from within python and continue booting(or extract Crypto Engine keys or whatever).
+The stub needs to be running on the device before debugging can begin.
 
 ## Quick Start
 
@@ -102,13 +107,8 @@ Install the python dependencies if they are missing.
 This code works in combination with the ``Ghidra Assistant``, which is another personal project to make Ghidra more instrumentable. 
 
 ## Example devices
-Several example devices are under development to show what the Gupje is capable off:
-
-    * Nvidia Shield Tablet(boot bricked device) 
-      * Nintendo Switch to add?
-    * Samsung S7 (boot and hijack trustzone)
-    * Raspberry Pi4(UART)
-    * Iphone?
+The documentation includes examples for the [NVIDIA Shield Tablet](docs/source/targets/nvidia_shield.rst)
+and [Raspberry Pi 4](docs/source/targets/rpi4.rst).
 
 ## TODO
 
