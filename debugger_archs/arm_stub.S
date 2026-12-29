@@ -1,112 +1,126 @@
+/*
+ * ARMv7 AArch32 entry and state helpers.
+ *
+ * debugger_storage holds R0..R15 in 4-byte slots at 0x00..0x3c, followed
+ * by a CPSR snapshot at 0x40. R15 records start. REST uses JUMP_ADDR at
+ * 0x7fc. Only CPSR application flags (NZCVQ/GE) are restored.
+ *
+ * Entry needs one writable word below the incoming SP. debugger_stack must
+ * be 8-byte aligned and provide room below it for the debugger's C stack.
+ * Banked registers, processor mode, interrupt masks, CP15 and VFP state
+ * remain outside this interface.
+ */
+    .arch armv7-a
+    .syntax unified
+    .arm
+
+    .section .text.entry, "ax", %progbits
+    .global start
+    .type start, %function
 start:
-    // TODO there is an ARM instruction that pushes all values to the stack
-    // LDR R15, addr_debugger_storage
-    STR R0, [R15, #0]
-    STR R1, [R15, #4]
-    STR R2, [R15, #8]
-    STR R3, [R15, #12]
-    STR R4, [R15, #16]
-    STR R5, [R15, #20]
-    STR R6, [R15, #24]
-    STR R7, [R15, #28]
-    STR R8, [R15, #64]
-    STR R9, [R15, #72]
-    STR R10, [R15, #80]
-    STR R11, [R15, #88]
-    STR R12, [R15, #96]
-    STR R13, [R15, #104]
-    STR R14, [R15, #112]
-    MOV R0, SP
-    STR R0, [R15, #248]
+    push    {r12}
+    ldr     r12, =debugger_storage
+    stmia   r12, {r0-r11}
+    add     r0, sp, #4
+    str     r0, [r12, #0x34]
+    str     lr, [r12, #0x38]
+    adr     r0, start
+    str     r0, [r12, #0x3c]
+    mrs     r0, cpsr
+    str     r0, [r12, #0x40]
+    pop     {r0}
+    str     r0, [r12, #0x30]
 
-    // Overwrite SP and FP with the debugger stack location
-    // LDR R0, addr_debugger_stack
-    MOV SP, R0
-    MOV FP, R0
-    
-    B debugger_main
+    ldr     sp, =debugger_stack
+    mov     fp, sp
+    b       debugger_main
+    .size start, . - start
+    .ltorg
 
-.text
-.global restore_and_jump
+    .text
+    .global restore_and_jump
+    .type restore_and_jump, %function
 restore_and_jump:
-    BL sync_processor_state
+    ldr     r12, =debugger_storage
+    ldr     r0, [r12, #0x7fc]
+    b       .Lrestore
+    .size restore_and_jump, . - restore_and_jump
 
-    // Restore the stack pointer
-    LDR R0, [R15, #248]
-    MOV SP, R0
-
-    // Also restore R0
-    LDR R0, [R15, #0]
-
-    // Load target address and branch to it
-    LDR R15, [R15, #4088]
-    B debugger_main
-
-.text
-.global dump_special_regs
-dump_special_regs:    
-    B debugger_main
-
-.text
-.global write_special_regs
-write_special_regs:
-    B debugger_main
-
-
-.text
-.global debugger_sync_special_regs
-debugger_sync_special_regs:
-    BL write_special_regs
-    B debugger_main
-
-.text
-.global debugger_dump_special_regs
-debugger_dump_special_regs:
-    BL dump_special_regs
-    B debugger_main
-
-.text
-.global sync_processor_state
-sync_processor_state:
-    //Corrupt R15 to use it to restore the rest of the state, eRcept for the SP, LR and FP
-    // R13 == SP, R14 == LR, R15 == PC (oops)
-    // LDR R15, addr_debugger_storage
-    
-    LDR R1, [R15, #8]
-    LDR R2, [R15, #16]
-    LDR R3, [R15, #24]
-    LDR R4, [R15, #32]
-    LDR R5, [R15, #40]
-    LDR R6, [R15, #48]
-    LDR R7, [R15, #56]
-    LDR R8, [R15, #64]
-    LDR R9, [R15, #72]
-    LDR R10, [R15, #80]
-    LDR R11, [R15, #88]
-    LDR R12, [R15, #96]
-    LDR R13, [R15, #104]
-    LDR R14, [R15, #112]
-    bx lr
-
-.text
-.global restore_and_return
+    .global restore_and_return
+    .type restore_and_return, %function
 restore_and_return:
-    B sync_processor_state
+    ldr     r12, =debugger_storage
+    ldr     r0, [r12, #0x38]
+.Lrestore:
+    /* Stage R0..R12 and the destination on our stack. The final load can
+     * then restore every register without writing to the target stack. */
+    ldr     sp, =debugger_stack
+    sub     sp, sp, #56
+    str     r0, [sp, #0x34]
+    ldr     r0, [r12, #0x40]
+    msr     APSR_nzcvqg, r0
+    ldmia   r12, {r0-r11}
+    stmia   sp, {r0-r11}
+    ldr     r0, [r12, #0x30]
+    str     r0, [sp, #0x30]
+    ldr     lr, [r12, #0x38]
+    ldr     r0, [r12, #0x34]
+    mov     r12, sp
+    mov     sp, r0
+    ldmia   r12, {r0-r12, pc}
+    .size restore_and_return, . - restore_and_return
 
-    // Restore the stack pointer
-    LDR R0, [R15, #248]
-    MOV SP, R0
+    .global sync_processor_state
+    .type sync_processor_state, %function
+sync_processor_state:
+    /* Keep the debugger's SP, LR and flags while loading R0..R12. */
+    ldr     r12, =debugger_storage
+    ldmia   r12, {r0-r12}
+    bx      lr
+    .size sync_processor_state, . - sync_processor_state
 
-    // Also restore R0
-    LDR R0, [R15, #0]
+    .global dump_special_regs
+    .type dump_special_regs, %function
+dump_special_regs:
+    mrs     r0, cpsr
+    ldr     r12, =debugger_storage
+    str     r0, [r12, #0x40]
+    bx      lr
+    .size dump_special_regs, . - dump_special_regs
 
-    BX LR
+    .global write_special_regs
+    .type write_special_regs, %function
+write_special_regs:
+    ldr     r12, =debugger_storage
+    ldr     r0, [r12, #0x40]
+    msr     APSR_nzcvqg, r0
+    bx      lr
+    .size write_special_regs, . - write_special_regs
 
-.text
-.global sync_debugger
+    .global sync_debugger
+    .type sync_debugger, %function
 sync_debugger:
-    BL sync_processor_state
-    B debugger_main
+    bl      sync_processor_state
+    b       .Lreenter
+    .size sync_debugger, . - sync_debugger
 
-.align 3
+    .global debugger_dump_special_regs
+    .type debugger_dump_special_regs, %function
+debugger_dump_special_regs:
+    bl      dump_special_regs
+    b       .Lreenter
+    .size debugger_dump_special_regs, . - debugger_dump_special_regs
+
+    .global debugger_sync_special_regs
+    .type debugger_sync_special_regs, %function
+debugger_sync_special_regs:
+    bl      write_special_regs
+.Lreenter:
+    /* Abandon the previous C frame before entering debugger_main again. */
+    ldr     sp, =debugger_stack
+    b       debugger_main
+    .size debugger_sync_special_regs, . - debugger_sync_special_regs
+    .ltorg
+
+    .section .note.GNU-stack, "", %progbits
 

@@ -1,4 +1,19 @@
+// Skips to `label` if ID_AA64PFR0_EL1 field at bit `shift` is 0 (feature/EL absent); clobbers X1.
+.macro SKIP_IF_ABSENT shift, label
+    MRS X1, ID_AA64PFR0_EL1
+    UBFX X1, X1, #\shift, #4
+    CBZ X1, \label
+.endm
+
+// 1: keep X15 at entry, overwrite TPIDR_EL0. 0: overwrite X15 at entry, dump TPIDR_EL0.
+#ifndef GUPJE_X15_IN_TPIDR_EL0
+#define GUPJE_X15_IN_TPIDR_EL0 1
+#endif
+
 start:
+#if GUPJE_X15_IN_TPIDR_EL0
+    MSR TPIDR_EL0, X15
+#endif
     LDR X15, addr_debugger_storage
 
     STP        X0, X1, [X15, #0x0]
@@ -18,6 +33,12 @@ start:
     STP        X28, X29, [X15, #0xe0]
 
     STR X30, [X15, #240]
+
+#if GUPJE_X15_IN_TPIDR_EL0
+    MRS X0, TPIDR_EL0
+    STR X0, [X15, #120]
+    STR XZR, [X15, #0x1f8]
+#endif
 
     MOV X0, SP
     STR X0, [X15, #248]
@@ -85,6 +106,8 @@ enable_mmu:
 restore_and_jump:
     BL sync_processor_state
 
+    LDR X15, addr_debugger_storage
+
     //See if we need to enable the MMU
     // LDR X0, [X15, #0xfd0]
     // CMP X0, #0x777 //Disable the MMU
@@ -133,6 +156,8 @@ dump_special_el3:
 
     MRS X0, MAIR_EL3
     STR X0, [X15, #424]
+
+    SKIP_IF_ABSENT 8, dump_special_el1 // EL2 field
 
     MRS X0, SP_EL2
     STR X0, [X15, #376]
@@ -202,10 +227,12 @@ dump_special_el1:
     MRS X0, MAIR_EL1
     STR X0, [X15, #440]
 
-    // EL0 registers
-    MRS X0, SP_EL0
-    STR X0, [X15, #392]
+#if !GUPJE_X15_IN_TPIDR_EL0
+    MRS X0, TPIDR_EL0
+    STR X0, [X15, #0x1f8]
+#endif
 
+    // SP_EL0 read omitted here: undefined while SPSel is 0.
     RET
 
 .text
@@ -246,16 +273,19 @@ write_special_el3:
     LDR X0, [X15, #352]
     MSR ELR_EL3, X0
 
-    LDR X0, [X15, #376]
-    MSR SP_EL2, X0
-
     LDR X0, [X15, #400]
     MSR SPSR_EL3, X0
 
     LDR X0, [X15, #424]
     MSR MAIR_EL3, X0
 
+    SKIP_IF_ABSENT 8, write_special_el3_el1_only // EL2 field
+
+    LDR X0, [X15, #376]
+    MSR SP_EL2, X0
+
     BL write_special_el2
+write_special_el3_el1_only:
     BL write_special_el1
 
     RET
@@ -320,6 +350,9 @@ write_special_el1:
 
     LDR X0, [X15, #440]
     MSR MAIR_EL1, X0
+
+    LDR X0, [X15, #0x1f8]
+    MSR TPIDR_EL0, X0
     RET
 
 .text
@@ -374,7 +407,6 @@ sync_processor_state:
     LDR X12, [X15, #96]
     LDR X13, [X15, #104]
     LDR X14, [X15, #112]
-    LDR X15, [X15, #120]
     LDR X16, [X15, #128]
     LDR X17, [X15, #136]
     LDR X18, [X15, #144]
@@ -388,12 +420,15 @@ sync_processor_state:
     LDR X26, [X15, #208]
     LDR X27, [X15, #216]
     LDR X28, [X15, #224]
+    LDR X15, [X15, #120]
     RET
 
 .text
 .global restore_and_return
 restore_and_return:
-    B sync_processor_state
+    BL sync_processor_state
+
+    LDR X15, addr_debugger_storage
 
     // Restore LR and FP
     LDR X30, [X15, #240]
@@ -407,10 +442,37 @@ restore_and_return:
     LDR X0, [X15, #0x1c8]
     MSR NZCV, X0
 
-    // Also restore X0
-    LDR X0, [X15, #0]
+    // Restore ELR/SPSR for the current EL
+    MRS X0, CurrentEL
+    CMP X0, #0b1100
+    BEQ 1f
+    CMP X0, #0b1000
+    BEQ 2f
 
-    RET
+    LDR X0, [X15, #368]
+    MSR ELR_EL1, X0
+    LDR X0, [X15, #416]
+    MSR SPSR_EL1, X0
+    B 3f
+
+1:  LDR X0, [X15, #352]
+    MSR ELR_EL3, X0
+    LDR X0, [X15, #400]
+    MSR SPSR_EL3, X0
+    B 3f
+
+2:  LDR X0, [X15, #360]
+    MSR ELR_EL2, X0
+    LDR X0, [X15, #408]
+    MSR SPSR_EL2, X0
+
+3:  ISB
+
+    // Also restore X0 and X15
+    LDR X0, [X15, #0]
+    LDR X15, [X15, #120]
+
+    ERET
 
 .text
 .global sync_debugger
