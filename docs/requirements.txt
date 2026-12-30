@@ -1,0 +1,5 @@
+Sphinx>=7.3
+myst_parser
+sphinx-copybutton
+sphinxcontrib-confluencebuilder
+sphinxcontrib-drawio

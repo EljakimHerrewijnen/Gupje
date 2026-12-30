@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 96" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="depth" x2="0" y2="1">
+      <stop stop-color="#128c9c"/>
+      <stop offset=".48" stop-color="#075977"/>
+      <stop offset="1" stop-color="#082c4a"/>
+    </linearGradient>
+    <linearGradient id="shaft" x2="0" y2="1">
+      <stop stop-color="#60f4e3" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#8efef9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#07263b"/>
+      <stop offset=".43" stop-color="#07263b" stop-opacity="0"/>
+    </linearGradient>
+    <path id="fish" d="M0 0l2 1h1v-1h3v1h1v1H6v1H3V2H2L0 3Z"/>
+    <path id="weed" d="M0 0v-6h-1v-5h1v-3h1v-3h1v6H1v5H2v6zm4 0v-5h1v-5h2v6H6v4zm-7 0v-3h-2v-6h1v2h1v2h1v5z"/>
+    <path id="bubble" d="M1 0h2v1H1zM0 1h1v2H0zM3 1h1v2H3zM1 3h2v1H1z"/>
+    <pattern id="particles" patternUnits="userSpaceOnUse" width="79" height="48">
+      <path fill="#90f7ee" opacity=".46" d="M12 5h1v1h-1zM2 32h1v1H2zM51 18h1v1h-1zM34 38h1v1h-1zM69 27h1v1h-1z"/>
+      <path fill="#37d5dc" opacity=".28" d="M14 24h2v1h-2zM41 11h2v1h-2zM58 42h1v1h-1zM26 18h1v1h-1zM68 7h3v1h-3z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#depth)" d="M0 0h240v96H0z"/>
+  <!-- Sunlight falls through the ripples. -->
+  <path fill="url(#shaft)" d="M93 0h14L47 77H22zm24 0h6L70 79H59zm30 0h26l-44 94H82zm43 0h9l-25 73h-20zm14 0h3l-16 51h-7z"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#42d3c8" opacity=".32" d="M48 0h39v2h14v1H61v2H51zm58 0h35v2h-19v2h-13v-2h-3zm46 0h40v2h-10v2h-17V2h-13zm48 0h40v4h-13v1h-10V3h-17z"/>
+    <path fill="#78f3da" opacity=".48" d="M58 7h10v1H58zM79 5h15v1H79zm30 3h7v1h-7zm18-4h5v1h-5zm9 1h15v1h-15zm25 5h9v1h-9zm-8-3h4v1h-4zm33-2h10v1h-10zm12 3h4v1h-4zm24 0h11v1h-11z"/>
+    <path fill="url(#particles)" d="M0 0h240v91H0z"/>
+    <g fill="#093b56" opacity=".6">
+      <use xlink:href="#fish" x="75" y="33"/><use xlink:href="#fish" x="84" y="38"/>
+      <use xlink:href="#fish" x="67" y="40"/><use xlink:href="#fish" x="79" y="44"/>
+      <use xlink:href="#fish" x="58" y="34"/><use xlink:href="#fish" x="78" y="26"/>
+      <use xlink:href="#fish" x="208" y="39"/><use xlink:href="#fish" x="221" y="34"/>
+      <use xlink:href="#fish" x="216" y="44"/>
+    </g>
+    <g fill="#a2fbef">
+      <use xlink:href="#bubble" x="174" y="38"/>
+      <use xlink:href="#bubble" x="182" y="29"/>
+      <use xlink:href="#bubble" x="178" y="18"/>
+      <path d="M173 27h1v1h-1zM179 35h2v2h-2zM187 14h2v2h-2zM190 23h1v1h-1z"/>
+    </g>
+    <!-- A distant reef, with printed circuit traces along the foreground. -->
+    <path fill="#095270" d="M0 71h39v-7h17v4h12v5h17v4h12v3h15v-4h15v-3h21v5h18v-6h11v-4h22v-6h9v-3h15v-6h17v43H0z"/>
+    <g fill="#073b58">
+      <path d="M0 60h33v9h17v5h18v2h10v5h18v3h17v4h25v-4h16v-2h25v-6h12v-3h21v-6h8v-6h8v-2h12v37H0z"/>
+      <use xlink:href="#weed" x="67" y="77"/><use xlink:href="#weed" x="197" y="75"/>
+      <use xlink:href="#weed" x="232" y="60"/>
+    </g>
+    <g fill="#06253b">
+      <path d="M0 78h28v-4h15v2h11v5h12v2h15v3h8v4h24v3h29v-2h30v-3h11v-3h14v-3h15v-5h9v-5h10v-2h9v26H0z"/>
+      <use xlink:href="#weed" x="79" y="87"/><use xlink:href="#weed" x="166" y="94"/>
+      <use xlink:href="#weed" x="211" y="80"/>
+      <use xlink:href="#weed" transform="translate(222 78) scale(1.6)"/>
+    </g>
+    <g fill="none" stroke="#1b8c96">
+      <path d="M54 91.5h15.5v-6h7v-8M78 93.5h9v-4h9.5v-7M172 94.5h10.5v-5h8v-10m4 8h11v-11h-4v-8M213 90.5h14.5v-11h7V67"/>
+    </g>
+    <path fill="#43d5c7" d="M75 76h3v3h-3zM95 81h3v3h-3zM189 78h3v3h-3zM200 67h3v3h-3zM233 66h3v3h-3z"/>
+  </g>
+  <path fill="url(#shade)" d="M0 0h240v96H0z"/>
+</svg>

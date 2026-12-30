@@ -1,0 +1,7 @@
+[theme]
+inherit = "basic"
+stylesheets = ["sonar.css"]
+pygments_style = { default = "native" }
+
+[options]
+repository = ""

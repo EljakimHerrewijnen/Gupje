@@ -1,0 +1,7 @@
+bin/
+dump/
+devices/
+
+# Local agent guidance and project-specific agents.
+AGENTS.md
+/.codex/agents/
