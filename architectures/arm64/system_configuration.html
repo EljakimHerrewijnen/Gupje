@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>System configuration &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Address translation" href="aarch64_mmu.html" />
+    <link rel="prev" title="Debugger storage overview on ARM64" href="debugger/arm64_debugger_storage.html" />
+  
+  <link rel="icon" href="../../_static/guppy.svg">
+  <script src="../../_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">ARM64</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger/arm64_debugger_storage.html">Debugger storage</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">System configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64_mmu.html">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="../../index.html">
+        <img src="../../_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="../../search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">ARM64</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger/arm64_debugger_storage.html">Debugger storage</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">System configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64_mmu.html">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">System configuration</a><ul>
+<li><a class="reference internal" href="#reading-level-suffixes">Reading level suffixes</a></li>
+<li><a class="reference internal" href="#comparing-two-observations">Comparing two observations</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="system-configuration">
+<h1>System configuration<a class="headerlink" href="#system-configuration" title="Link to this heading">¶</a></h1>
+<p>Suppose two stops show different system control values. Before concluding
+that a setting changed, compare the <strong>full register names</strong>. A change
+from <code class="docutils literal notranslate"><span class="pre">SCTLR_EL1</span></code> to <code class="docutils literal notranslate"><span class="pre">SCTLR_EL2</span></code> means the observations refer to
+different registers.</p>
+<section id="reading-level-suffixes">
+<h2>Reading level suffixes<a class="headerlink" href="#reading-level-suffixes" title="Link to this heading">¶</a></h2>
+<p>The suffix identifies which system register a field represents. In Arm
+documentation, the <code class="docutils literal notranslate"><span class="pre">n</span></code> in <code class="docutils literal notranslate"><span class="pre">SCTLR_ELn</span></code> stands for a level number.
+Gupje’s storage table lists separate entries for <code class="docutils literal notranslate"><span class="pre">SCTLR_EL1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SCTLR_EL2</span></code> and <code class="docutils literal notranslate"><span class="pre">SCTLR_EL3</span></code>.</p>
+<p>The number alone does not tell you which code a setting affects. For
+example, in the usual application and kernel arrangement, EL0 and EL1
+share a translation regime. The corresponding system control register
+is <code class="docutils literal notranslate"><span class="pre">SCTLR_EL1</span></code>.</p>
+</section>
+<section id="comparing-two-observations">
+<h2>Comparing two observations<a class="headerlink" href="#comparing-two-observations" title="Link to this heading">¶</a></h2>
+<p>A comparison needs a register name, a context and a point in time. If
+one of the records did not capture the register, the change is unknown.
+This matters when comparing an application stop with a stop in an
+exception handler.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="aarch64_vbar.html"><span class="doc">Exception context</span></a> distinguishes the current and saved contexts.</p></li>
+<li><p><a class="reference internal" href="aarch64_mmu.html"><span class="doc">Address translation</span></a> explains what a translation regime describes.</p></li>
+</ul>
+<p>Arm’s <a class="reference external" href="https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Exception%20model.pdf#page=7">Exception model</a>
+covers the relationship between levels and system registers.</p>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="debugger/arm64_debugger_storage.html"><small>← Previous</small>Debugger storage overview on ARM64</a>
+        <a rel="next" href="aarch64_mmu.html"><small>Next →</small>Address translation</a>
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">System configuration</a><ul>
+<li><a class="reference internal" href="#reading-level-suffixes">Reading level suffixes</a></li>
+<li><a class="reference internal" href="#comparing-two-observations">Comparing two observations</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="../../_sources/architectures/arm64/system_configuration.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>

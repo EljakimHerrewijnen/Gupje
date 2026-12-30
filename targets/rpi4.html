@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>Raspberry Pi 4 &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="../_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Nvidia Shield Tablet" href="nvidia_shield.html" />
+    <link rel="prev" title="Getting Started" href="../getting_started.html" />
+  
+  <link rel="icon" href="../_static/guppy.svg">
+  <script src="../_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/arm64/index.html">ARM64</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="../index.html">
+        <img src="../_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="../search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/arm64/index.html">ARM64</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architectures/riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">Raspberry Pi 4</a><ul>
+<li><a class="reference internal" href="#arm64-examples">ARM64 examples</a></li>
+<li><a class="reference internal" href="#code">Code</a><ul>
+<li><a class="reference internal" href="#running-qemu">Running Qemu</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#debugger-implementation">Debugger Implementation</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="raspberry-pi-4">
+<h1>Raspberry Pi 4<a class="headerlink" href="#raspberry-pi-4" title="Link to this heading">¶</a></h1>
+<p>The Raspberry Pi target includes examples for studying ARM64 processor
+state in QEMU. The examples below describe the emulated environment.</p>
+<section id="arm64-examples">
+<span id="rpi4-arm64-examples"></span><h2>ARM64 examples<a class="headerlink" href="#arm64-examples" title="Link to this heading">¶</a></h2>
+<p>The examples live under <code class="docutils literal notranslate"><span class="pre">devices/rpi4_gupje/examples/</span></code>. The available
+directories depend on the Raspberry Pi submodule revision.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../architectures/arm64/aarch64_mmu.html#rpi4-arm64-paging"><span class="std std-ref">Raspberry Pi paging example</span></a> explains what the <code class="docutils literal notranslate"><span class="pre">CODE</span></code> and <code class="docutils literal notranslate"><span class="pre">UART0</span></code> rows
+in <code class="docutils literal notranslate"><span class="pre">arm64_paging</span></code> say about memory regions.</p></li>
+<li><p><a class="reference internal" href="../architectures/arm64/aarch64_vbar.html#rpi4-arm64-exception-stepper"><span class="std std-ref">Raspberry Pi exception stepper</span></a> uses a mock service to explain
+why two stops at the same exception level can belong to different
+components.</p></li>
+</ul>
+<p>Gupje pins revision <code class="docutils literal notranslate"><span class="pre">ed44e830</span></code>, which includes <code class="docutils literal notranslate"><span class="pre">arm64_paging</span></code> and
+<code class="docutils literal notranslate"><span class="pre">arm64_stepper</span></code>. The latter is the ordinary stepping example.
+The separate <code class="docutils literal notranslate"><span class="pre">arm64_exception_stepper</span></code> directory is present in the
+newer Raspberry Pi revision <code class="docutils literal notranslate"><span class="pre">b6919694</span></code> and absent from the pinned one.</p>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
+<p>The github code for this <a class="reference external" href="https://github.com/EljakimHerrewijnen/rpi4_gupje">is here</a>.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The code that runs on the Raspberry Pi4 is based on <a class="reference external" href="https://github.com/ethanfaust/rpi4-baremetal-uart">this awesome repository</a>.</p>
+</div>
+<p>Clone this repository <em>somewhere</em> and link the cloned folder in the <code class="docutils literal notranslate"><span class="pre">devices/</span></code> folder of gupje.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/EljakimHerrewijnen/rpi4_gupje
+<span class="nb">cd</span><span class="w"> </span>/path/to/gupje/devices
+ln<span class="w"> </span>-s<span class="w"> </span>/path/to/rpi4_gupje<span class="w"> </span>rpi4
+</pre></div>
+</div>
+<p>You can now build the target by running the following command from gupje’s root directory directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/gupje
+make<span class="w"> </span>-f<span class="w"> </span>devices/rpi4/Makefile
+</pre></div>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">bin/rpi4/</span></code> you will find the <code class="docutils literal notranslate"><span class="pre">debugger.bin</span></code> file, which will be used by the <code class="docutils literal notranslate"><span class="pre">qemu.py</span></code> script.</p>
+<section id="running-qemu">
+<h3>Running Qemu<a class="headerlink" href="#running-qemu" title="Link to this heading">¶</a></h3>
+<p>From <code class="docutils literal notranslate"><span class="pre">devices/rpi4</span></code> navigate to <code class="docutils literal notranslate"><span class="pre">rpi4-baremetal-uart/</span></code> folder and run make with a cross compiler.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/gupje/devices/rpi4/rpi4-baremetal-uart
+<span class="nv">ARCH</span><span class="o">=</span>arm64<span class="w"> </span><span class="nv">PREFIX</span><span class="o">=</span>aarch64-linux-gnu-<span class="w"> </span>make
+</pre></div>
+</div>
+</section>
+</section>
+<section id="debugger-implementation">
+<h2>Debugger Implementation<a class="headerlink" href="#debugger-implementation" title="Link to this heading">¶</a></h2>
+<p>Only send and receive need to be implemented. For this target UART is used.</p>
+<p>The debugger expects send/recv to be handled by the user so we need to build some logic to know that the data has been send and that the amount of expected data has been received. The following C code implements the send/recv for UART.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">recv_data</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">address</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">){</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="o">*</span><span class="p">((</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">address</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uart_get</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">address</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">error</span><span class="p">){</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">){</span>
+<span class="w">        </span><span class="n">uart_send</span><span class="p">(</span><span class="o">*</span><span class="p">((</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">address</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>However, in this implementation the debugger will need to link the uart_get and uart_send functions. In order to do that we copy the functions from the elf file and add them to the symbols.txt file.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>readelf<span class="w"> </span>-a<span class="w"> </span>kernel8.elf<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>uart_
+<span class="m">25</span>:<span class="w"> </span>00000000000803a8<span class="w">    </span><span class="m">36</span><span class="w"> </span>FUNC<span class="w">    </span>GLOBAL<span class="w"> </span>DEFAULT<span class="w">    </span><span class="m">1</span><span class="w"> </span>uart_get
+<span class="m">27</span>:<span class="w"> </span><span class="m">0000000000080384</span><span class="w">    </span><span class="m">36</span><span class="w"> </span>FUNC<span class="w">    </span>GLOBAL<span class="w"> </span>DEFAULT<span class="w">    </span><span class="m">1</span><span class="w"> </span>uart_send
+<span class="m">34</span>:<span class="w"> </span><span class="m">0000000000080400</span><span class="w">    </span><span class="m">88</span><span class="w"> </span>FUNC<span class="w">    </span>GLOBAL<span class="w"> </span>DEFAULT<span class="w">    </span><span class="m">1</span><span class="w"> </span>uart_puts
+<span class="m">35</span>:<span class="w"> </span>000000000008024c<span class="w">   </span><span class="m">312</span><span class="w"> </span>FUNC<span class="w">    </span>GLOBAL<span class="w"> </span>DEFAULT<span class="w">    </span><span class="m">1</span><span class="w"> </span>uart_init
+<span class="m">36</span>:<span class="w"> </span><span class="m">0000000000080458</span><span class="w">    </span><span class="m">84</span><span class="w"> </span>FUNC<span class="w">    </span>GLOBAL<span class="w"> </span>DEFAULT<span class="w">    </span><span class="m">1</span><span class="w"> </span>uart_hex
+<span class="m">39</span>:<span class="w"> </span>00000000000803cc<span class="w">    </span><span class="m">52</span><span class="w"> </span>FUNC<span class="w">    </span>GLOBAL<span class="w"> </span>DEFAULT<span class="w">    </span><span class="m">1</span><span class="w"> </span>uart_getc
+</pre></div>
+</div>
+<p>Add the symbols uart_get and uart_send to the symbols.txt file, along with the debugger regions:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>debugger_storage = 0x85000;
+debugger_stack = 0x83000;
+debugger_entry = 0x81000;
+uart_get = 0x00000000000803a8;
+uart_send = 0x0000000000080384;
+</pre></div>
+</div>
+<p>See the makefile for details on how the linking is done.</p>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="../getting_started.html"><small>← Previous</small>Getting Started</a>
+        <a rel="next" href="nvidia_shield.html"><small>Next →</small>Nvidia Shield Tablet</a>
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">Raspberry Pi 4</a><ul>
+<li><a class="reference internal" href="#arm64-examples">ARM64 examples</a></li>
+<li><a class="reference internal" href="#code">Code</a><ul>
+<li><a class="reference internal" href="#running-qemu">Running Qemu</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#debugger-implementation">Debugger Implementation</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="../_sources/targets/rpi4.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>

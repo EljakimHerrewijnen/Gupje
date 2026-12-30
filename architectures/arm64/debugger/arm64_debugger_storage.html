@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>Debugger storage overview on ARM64 &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="System configuration" href="../system_configuration.html" />
+    <link rel="prev" title="Exception context" href="../aarch64_vbar.html" />
+  
+  <link rel="icon" href="../../../_static/guppy.svg">
+  <script src="../../../_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">ARM64</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Debugger storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_configuration.html">System configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../aarch64_mmu.html">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="../../../index.html">
+        <img src="../../../_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="../../../search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">ARM64</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Debugger storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_configuration.html">System configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../aarch64_mmu.html">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">Debugger storage overview on ARM64</a><ul>
+<li><a class="reference internal" href="#one-value-two-views">One value, two views</a></li>
+<li><a class="reference internal" href="#reading-the-existing-table">Reading the existing table</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="debugger-storage-overview-on-arm64">
+<h1>Debugger storage overview on ARM64<a class="headerlink" href="#debugger-storage-overview-on-arm64" title="Link to this heading">¶</a></h1>
+<p>A register name, its saved value and its location in memory answer
+different questions. For example, <code class="docutils literal notranslate"><span class="pre">X0</span></code> names a general-purpose register.
+A saved copy of <code class="docutils literal notranslate"><span class="pre">X0</span></code> describes one moment in time. Later changes to the
+live register do not update that copy.</p>
+<section id="one-value-two-views">
+<h2>One value, two views<a class="headerlink" href="#one-value-two-views" title="Link to this heading">¶</a></h2>
+<p>In AArch64, <code class="docutils literal notranslate"><span class="pre">X0</span></code> through <code class="docutils literal notranslate"><span class="pre">X30</span></code> are 64-bit general-purpose registers.
+The corresponding <code class="docutils literal notranslate"><span class="pre">W</span></code> names describe the low 32 bits of those registers.
+For example, if <code class="docutils literal notranslate"><span class="pre">X0</span></code> contains <code class="docutils literal notranslate"><span class="pre">0x1122334455667788</span></code>, its <code class="docutils literal notranslate"><span class="pre">W0</span></code> view is
+<code class="docutils literal notranslate"><span class="pre">0x55667788</span></code>. There is only one value to account for.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/register-views.drawio.svg"><img alt="X0 spans bits 63 through 0. W0 spans bits 31 through 0 of the same sample value, containing 0x55667788." src="../../../_images/register-views.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The numbers above the fields are bit positions within a register.
+The table below uses byte offsets within a record.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>See Arm’s <a class="reference external" href="https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Armv8-A%20Instruction%20Set%20Architecture.pdf#page=12">AArch64 register model</a>
+for the relationship between the two views.</p>
+</section>
+<section id="reading-the-existing-table">
+<h2>Reading the existing table<a class="headerlink" href="#reading-the-existing-table" title="Link to this heading">¶</a></h2>
+<p>The <strong>Address</strong> column gives hexadecimal byte offsets from the start
+of the storage area (<code class="docutils literal notranslate"><span class="pre">STORAGE_LOCATION</span></code>). The table mixes register
+fields, temporary storage and debugger bookkeeping.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This table records the historical layout. A named field does not
+establish that the stub saves or restores it on every path. An entry
+containing zero is inconclusive if its capture is unknown.</p>
+</div>
+<p>For the distinction between the active stack pointer and the saved
+exception context, see <a class="reference internal" href="../aarch64_vbar.html"><span class="doc">Exception context</span></a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Address</p></th>
+<th class="head"><p>Function</p></th>
+<th class="head"><p>Comment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0x0</p></td>
+<td><p>X0</p></td>
+<td><p>Stores Register X0</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x8</p></td>
+<td><p>X1</p></td>
+<td><p>Stores Register X1</p></td>
+</tr>
+<tr class="row-even"><td><p>0x10</p></td>
+<td><p>X2</p></td>
+<td><p>Stores Register X2</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x18</p></td>
+<td><p>X3</p></td>
+<td><p>Stores Register X3</p></td>
+</tr>
+<tr class="row-even"><td><p>0x20</p></td>
+<td><p>X4</p></td>
+<td><p>Stores Register X4</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x28</p></td>
+<td><p>X5</p></td>
+<td><p>Stores Register X5</p></td>
+</tr>
+<tr class="row-even"><td><p>0x30</p></td>
+<td><p>X6</p></td>
+<td><p>Stores Register X6</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x38</p></td>
+<td><p>X7</p></td>
+<td><p>Stores Register X7</p></td>
+</tr>
+<tr class="row-even"><td><p>0x40</p></td>
+<td><p>X8</p></td>
+<td><p>Stores Register X8</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x48</p></td>
+<td><p>X9</p></td>
+<td><p>Stores Register X9</p></td>
+</tr>
+<tr class="row-even"><td><p>0x50</p></td>
+<td><p>X10</p></td>
+<td><p>Stores Register X10</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x58</p></td>
+<td><p>X11</p></td>
+<td><p>Stores Register X11</p></td>
+</tr>
+<tr class="row-even"><td><p>0x60</p></td>
+<td><p>X12</p></td>
+<td><p>Stores Register X12</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x68</p></td>
+<td><p>X13</p></td>
+<td><p>Stores Register X13</p></td>
+</tr>
+<tr class="row-even"><td><p>0x70</p></td>
+<td><p>X14</p></td>
+<td><p>Stores Register X14</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x78</p></td>
+<td><p>X15</p></td>
+<td><p>Stores Register X15</p></td>
+</tr>
+<tr class="row-even"><td><p>0x80</p></td>
+<td><p>X16</p></td>
+<td><p>Stores Register X16</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x88</p></td>
+<td><p>X17</p></td>
+<td><p>Stores Register X17</p></td>
+</tr>
+<tr class="row-even"><td><p>0x90</p></td>
+<td><p>X18</p></td>
+<td><p>Stores Register X18</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x98</p></td>
+<td><p>X19</p></td>
+<td><p>Stores Register X19</p></td>
+</tr>
+<tr class="row-even"><td><p>0xa0</p></td>
+<td><p>X20</p></td>
+<td><p>Stores Register X20</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xa8</p></td>
+<td><p>X21</p></td>
+<td><p>Stores Register X21</p></td>
+</tr>
+<tr class="row-even"><td><p>0xb0</p></td>
+<td><p>X22</p></td>
+<td><p>Stores Register X22</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xb8</p></td>
+<td><p>X23</p></td>
+<td><p>Stores Register X23</p></td>
+</tr>
+<tr class="row-even"><td><p>0xc0</p></td>
+<td><p>X24</p></td>
+<td><p>Stores Register X24</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xc8</p></td>
+<td><p>X25</p></td>
+<td><p>Stores Register X25</p></td>
+</tr>
+<tr class="row-even"><td><p>0xd0</p></td>
+<td><p>X26</p></td>
+<td><p>Stores Register X26</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xd8</p></td>
+<td><p>X27</p></td>
+<td><p>Stores Register X27</p></td>
+</tr>
+<tr class="row-even"><td><p>0xe0</p></td>
+<td><p>X28</p></td>
+<td><p>Stores Register X28</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xe8</p></td>
+<td><p>X29</p></td>
+<td><p>Stores the <code class="docutils literal notranslate"><span class="pre">Frame</span> <span class="pre">Pointer</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>0xf0</p></td>
+<td><p>X30</p></td>
+<td><p>Stores the <code class="docutils literal notranslate"><span class="pre">Link</span> <span class="pre">Register</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>0xf8</p></td>
+<td><p>SP</p></td>
+<td><p>Stores the <code class="docutils literal notranslate"><span class="pre">Stack</span> <span class="pre">Pointer</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>0x100</p></td>
+<td><p>TTBR0_EL3</p></td>
+<td><p>Stores <code class="docutils literal notranslate"><span class="pre">TTBR0_EL3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>0x108</p></td>
+<td><p>TTBR0_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x110</p></td>
+<td><p>TTBR0_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x118</p></td>
+<td><p>SCTLR_EL3</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x120</p></td>
+<td><p>SCTLR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x128</p></td>
+<td><p>SCTLR_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x130</p></td>
+<td><p>VBAR_EL3</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x138</p></td>
+<td><p>VBAR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x140</p></td>
+<td><p>VBAR_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x148</p></td>
+<td><p>TCR_EL3</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x150</p></td>
+<td><p>TCR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x158</p></td>
+<td><p>TCR_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x160</p></td>
+<td><p>ELR_EL3</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x168</p></td>
+<td><p>ELR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x170</p></td>
+<td><p>ELR_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x178</p></td>
+<td><p>SP_EL2</p></td>
+<td><p>EL2 stack pointer snapshot used when staging or restoring lower-EL execution</p></td>
+</tr>
+<tr class="row-even"><td><p>0x180</p></td>
+<td><p>SP_EL1</p></td>
+<td><p>EL1 stack pointer snapshot used when entering or restoring EL1</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x188</p></td>
+<td><p>SP_EL0</p></td>
+<td><p>EL0 stack pointer snapshot</p></td>
+</tr>
+<tr class="row-even"><td><p>0x190</p></td>
+<td><p>SPSR_EL3</p></td>
+<td><p>Saved program status restored by <code class="docutils literal notranslate"><span class="pre">ERET</span></code> when returning from EL3 exceptions</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x198</p></td>
+<td><p>SPSR_EL2</p></td>
+<td><p>Saved program status restored by <code class="docutils literal notranslate"><span class="pre">ERET</span></code> when returning from EL2 exceptions</p></td>
+</tr>
+<tr class="row-even"><td><p>0x1a0</p></td>
+<td><p>SPSR_EL1</p></td>
+<td><p>Saved program status restored by <code class="docutils literal notranslate"><span class="pre">ERET</span></code> when returning from EL1 exceptions</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x1a8</p></td>
+<td><p>MAIR_EL3</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x1b0</p></td>
+<td><p>MAIR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x1b8</p></td>
+<td><p>MAIR_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x1c0</p></td>
+<td><p>CurrentEL</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x1c8</p></td>
+<td><p>NZCV</p></td>
+<td><p>Store processor condition flags</p></td>
+</tr>
+<tr class="row-even"><td><p>0x1d0</p></td>
+<td><p>DAIF</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x1d8</p></td>
+<td><p>TTBR1_EL1</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x1e0</p></td>
+<td><p>VTCR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0x1e8</p></td>
+<td><p>VTTBR_EL2</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0x1f0</p></td>
+<td><p>HCR_EL2</p></td>
+<td><p>Hypervisor Configuration Register snapshot for EL2 transitions</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xfc0</p></td>
+<td><p>DBG_SETUP_JUMP</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Set to 0x77 to jump to <code class="docutils literal notranslate"><span class="pre">DBG_SETUP_JUMP_ADDRESS</span></code> and when DEVICE_SETUP=1</p></td>
+</tr>
+<tr class="row-even"><td><p>0xfc8</p></td>
+<td><p>DBG_SETUP_JUMP_ADDRESS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Address to jump to when <code class="docutils literal notranslate"><span class="pre">DBG_SETUP_JUMP</span></code> is set to <em>0x77</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>0xfd0</p></td>
+<td><p>DBG_MMU_DISABLE</p></td>
+<td><p><strong>DISABLED</strong> <code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Disable the MMU on entry and enable the MMU on leave</p></td>
+</tr>
+<tr class="row-even"><td><p>0xfd8</p></td>
+<td><p>DBG_JUMP_TO</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Address to jump to instead of the debugger</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xfe0</p></td>
+<td><p>DBG_CONT_EXEC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Do not jump in debugger but into</p></td>
+</tr>
+<tr class="row-even"><td><p>0xfe8</p></td>
+<td><p>TEMP X0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Temporary storage for X0 value</p></td>
+</tr>
+<tr class="row-odd"><td><p>0xff0</p></td>
+<td><p>Store X0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Stores exception id for the <code class="docutils literal notranslate"><span class="pre">SMC</span></code> call</p></td>
+</tr>
+<tr class="row-even"><td><p>0xff8</p></td>
+<td><p>JUMP_ADDR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DEBUGGER</span></code> Memory location that instructs the debugger where to jump to</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="../aarch64_vbar.html"><small>← Previous</small>Exception context</a>
+        <a rel="next" href="../system_configuration.html"><small>Next →</small>System configuration</a>
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">Debugger storage overview on ARM64</a><ul>
+<li><a class="reference internal" href="#one-value-two-views">One value, two views</a></li>
+<li><a class="reference internal" href="#reading-the-existing-table">Reading the existing table</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="../../../_sources/architectures/arm64/debugger/arm64_debugger_storage.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>

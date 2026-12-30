@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>Getting Started &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Raspberry Pi 4" href="targets/rpi4.html" />
+    <link rel="prev" title="Gupje overview" href="overview.html" />
+  
+  <link rel="icon" href="_static/guppy.svg">
+  <script src="_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Gupje overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architectures/arm64/index.html">ARM64</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures/arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures/arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures/riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="index.html">
+        <img src="_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Gupje overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architectures/arm64/index.html">ARM64</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures/arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures/arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures/riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">Getting Started</a><ul>
+<li><a class="reference internal" href="#clone-the-repository">Clone the repository</a></li>
+<li><a class="reference internal" href="#cross-compiler">Cross compiler</a></li>
+<li><a class="reference internal" href="#target-setup">Target setup</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="getting-started">
+<h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h1>
+<section id="clone-the-repository">
+<h2>Clone the repository<a class="headerlink" href="#clone-the-repository" title="Link to this heading">¶</a></h2>
+<p>The <a class="reference external" href="https://github.com/EljakimHerrewijnen/Gupje">Gupje repository on GitHub</a>
+uses Git submodules for the example targets. Include them in the checkout
+with <code class="docutils literal notranslate"><span class="pre">--recursive</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/EljakimHerrewijnen/Gupje.git
+</pre></div>
+</div>
+</section>
+<section id="cross-compiler">
+<h2>Cross compiler<a class="headerlink" href="#cross-compiler" title="Link to this heading">¶</a></h2>
+<p>Gupje needs a cross-compiler for the target architecture. This example uses
+the <a class="reference external" href="https://developer.android.com/ndk">Android NDK</a> r21e on x86-64 Linux.
+Run these commands in the directory where you want to keep the NDK.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://dl.google.com/android/repository/android-ndk-r21e-linux-x86_64.zip
+unzip<span class="w"> </span>android-ndk-r21e-linux-x86_64.zip
+<span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_NDK_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/android-ndk-r21e"</span>
+</pre></div>
+</div>
+<p>If you already have the NDK, set <code class="docutils literal notranslate"><span class="pre">ANDROID_NDK_ROOT</span></code> to its installation
+directory in the shell you use for the build.</p>
+</section>
+<section id="target-setup">
+<h2>Target setup<a class="headerlink" href="#target-setup" title="Link to this heading">¶</a></h2>
+<p>Each target has its own build configuration. Start with the
+<a class="reference internal" href="targets/rpi4.html"><span class="doc">Raspberry Pi 4</span></a> example or see the
+<a class="reference internal" href="targets/nvidia_shield.html"><span class="doc">NVIDIA Shield Tablet</span></a> page.</p>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="overview.html"><small>← Previous</small>Gupje overview</a>
+        <a rel="next" href="targets/rpi4.html"><small>Next →</small>Raspberry Pi 4</a>
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">Getting Started</a><ul>
+<li><a class="reference internal" href="#clone-the-repository">Clone the repository</a></li>
+<li><a class="reference internal" href="#cross-compiler">Cross compiler</a></li>
+<li><a class="reference internal" href="#target-setup">Target setup</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="_sources/getting_started.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>

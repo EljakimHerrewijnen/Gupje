@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 24" shape-rendering="crispEdges">
+  <title>Guide, development board and processor</title>
+  <g fill="#09324a">
+    <path d="M1 4h3V2h7v1h2V2h7v2h3v16h-9v2h-4v-2H1z"/>
+    <path fill="#f3a133" d="M2 6h2v11h6v1H2zm20 0h-2v11h-6v1h8z"/>
+    <path fill="#fff1ce" d="M5 4h5v1h1v12h-1v-1H5zm9 0h5v12h-5v1h-1V5h1z"/>
+    <path fill="#c18d54" d="M6 7h3v1H6zm0 3h3v1H6zm0 3h2v1H6z"/>
+    <path fill="#eb642d" d="M15 4h3v7h-1v-1h-1v1h-1z"/>
+  </g>
+  <g transform="translate(24)" fill="#09324a">
+    <path d="M2 3h20v2h1v14h-1v2H2v-2H1V5h1z"/>
+    <path fill="#36b396" d="M3 5h18v14H3z"/>
+    <path fill="#72ecd2" d="M3 5h18v2H3zm0 2h2v12H3z"/>
+    <path d="M0 9h6v6H0zm8-1h8v8H8zM18 5h3v5h-3z"/>
+    <path fill="#c8e5e9" d="M1 10h4v4H1z"/>
+    <path fill="#347189" d="M10 10h4v4h-4z"/>
+    <path fill="#ffdd70" d="M7 17h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm3-6h2v2h-2z"/>
+  </g>
+  <g transform="translate(48)" fill="#09324a">
+    <path id="pins" d="M6 1h2v3h3V1h2v3h3V1h2v4H6z"/>
+    <use href="#pins" transform="rotate(90 12 12)"/>
+    <use href="#pins" transform="rotate(180 12 12)"/>
+    <use href="#pins" transform="rotate(270 12 12)"/>
+    <path d="M3 3h18v18H3z"/>
+    <path fill="#9e90de" d="M5 5h14v14H5z"/>
+    <path fill="#c9bcff" d="M5 5h14v2H7v12H5z"/>
+    <path d="M8 8h8v8H8z"/>
+    <path fill="#6562b5" d="M9 9h6v6H9z"/>
+    <path fill="#fff" d="M17 17h1v1h-1z"/>
+  </g>
+</svg>

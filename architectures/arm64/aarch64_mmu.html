@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>Address translation &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ARM" href="../arm/index.html" />
+    <link rel="prev" title="System configuration" href="system_configuration.html" />
+  
+  <link rel="icon" href="../../_static/guppy.svg">
+  <script src="../../_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">ARM64</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger/arm64_debugger_storage.html">Debugger storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_configuration.html">System configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="../../index.html">
+        <img src="../../_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="../../search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">ARM64</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger/arm64_debugger_storage.html">Debugger storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_configuration.html">System configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">Address translation</a><ul>
+<li><a class="reference internal" href="#one-address-two-contexts">One address, two contexts</a></li>
+<li><a class="reference internal" href="#translation-regimes-and-tables">Translation regimes and tables</a></li>
+<li><a class="reference internal" href="#raspberry-pi-paging-example">Raspberry Pi paging example</a></li>
+<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="address-translation">
+<span id="memory-managment-unit-on-arm64"></span><h1>Address translation<a class="headerlink" href="#address-translation" title="Link to this heading">¶</a></h1>
+<p>Two stops can show the same numeric program counter and refer to
+different code. With address translation enabled, the program counter
+identifies a virtual address. The memory management unit (MMU) uses the
+active translation context to determine which memory that address refers
+to.</p>
+<section id="one-address-two-contexts">
+<h2>One address, two contexts<a class="headerlink" href="#one-address-two-contexts" title="Link to this heading">¶</a></h2>
+<p>Consider two applications with separate address spaces. Each reads a
+byte at offset 24 within virtual page <strong>V</strong>. Application A sees a byte
+in physical page <strong>P</strong>. Application B sees a byte in physical page <strong>Q</strong>.
+The offset stays the same in both translations.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="architectures/arm64/images/address-contexts.drawio.svg"><img alt="Application A maps virtual page V to physical page P. Application B maps V to Q. Both translations preserve the byte offset 24." src="architectures/arm64/images/address-contexts.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The yellow field is the byte offset within the page. The letters
+stand for example page numbers. Field widths are schematic.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Both applications can run at EL0. Knowing the exception level and the
+numeric address still leaves the mapping ambiguous. Conversely, two
+different virtual addresses can refer to the same physical page.</p>
+</section>
+<section id="translation-regimes-and-tables">
+<span id="pagetable-entry"></span><span id="translation-table"></span><span id="translation-regime"></span><h2>Translation regimes and tables<a class="headerlink" href="#translation-regimes-and-tables" title="Link to this heading">¶</a></h2>
+<p>A <strong>translation regime</strong> defines the rules for translating addresses
+in a given context. A <strong>translation table</strong> contains entries describing
+mappings or referring to another table. A <strong>page</strong> is a unit of mapped
+memory. A table can also describe a larger block.</p>
+<p id="automatic-paging">The storage reference contains names from several parts of this model.
+For example, the <code class="docutils literal notranslate"><span class="pre">TCR_ELn</span></code> family describes translation settings and
+the <code class="docutils literal notranslate"><span class="pre">TTBR</span></code> family identifies translation table bases. A list of system
+registers is insufficient to reconstruct the contents of the tables.</p>
+<p id="single-level-pagetable-at-el3">The number of translation table levels is independent of the processor’s
+exception level. Arm’s <a class="reference external" href="https://developer.arm.com/documentation/102416/0100/Single-level-table-at-EL3">single-level table at EL3</a>
+illustrates one possible configuration. A device can use other layouts.</p>
+</section>
+<section id="raspberry-pi-paging-example">
+<span id="rpi4-arm64-paging"></span><h2>Raspberry Pi paging example<a class="headerlink" href="#raspberry-pi-paging-example" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">arm64_paging</span></code> example includes a short layout file,
+<code class="docutils literal notranslate"><span class="pre">pagetable_layout.txt</span></code>. Each row describes a region. The size belongs
+to the whole region, so the first row alone cannot tell you the size of
+an individual page.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Region</p></th>
+<th class="head"><p>Size as written</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1G</span></code></p></td>
+<td><p>The range the example sets aside for code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UART0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4K</span></code></p></td>
+<td><p>A range labeled <code class="docutils literal notranslate"><span class="pre">DEVICE</span></code> for the serial peripheral.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Does this mean the processor used two translation entries? The file
+describes the intended layout. The accompanying <code class="docutils literal notranslate"><span class="pre">example_pagetables.py</span></code>
+does not read it directly or report the resulting mappings. The two
+rows tell us what the author intended to map. The number of active
+entries remains unknown.</p>
+<p>See <a class="reference internal" href="../../targets/rpi4.html#rpi4-arm64-examples"><span class="std std-ref">ARM64 examples</span></a> for the example revisions.</p>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Arm’s <a class="reference external" href="https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/LearnTheArchitecture-MemoryManagement-101811_0100_00_en.pdf#page=8">Memory management</a>
+explains address spaces and table lookups.</p></li>
+<li><p>The <a class="reference external" href="https://developer.arm.com/documentation/ddi0500/d/system-control/aarch64-register-descriptions/translation-control-register--el3">TCR_EL3 register description</a>
+gives an example of a register associated with a specific regime.</p></li>
+</ul>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="system_configuration.html"><small>← Previous</small>System configuration</a>
+        <a rel="next" href="../arm/index.html"><small>Next →</small>ARM</a>
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">Address translation</a><ul>
+<li><a class="reference internal" href="#one-address-two-contexts">One address, two contexts</a></li>
+<li><a class="reference internal" href="#translation-regimes-and-tables">Translation regimes and tables</a></li>
+<li><a class="reference internal" href="#raspberry-pi-paging-example">Raspberry Pi paging example</a></li>
+<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="../../_sources/architectures/arm64/aarch64_mmu.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>

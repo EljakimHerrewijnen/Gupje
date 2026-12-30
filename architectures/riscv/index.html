@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>RISC-V &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="ARM Thumb Mode" href="../arm_thumb/index.html" />
+  
+  <link rel="icon" href="../../_static/guppy.svg">
+  <script src="../../_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../arm64/index.html">ARM64</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="../../index.html">
+        <img src="../../_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="../../search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../arm64/index.html">ARM64</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">RISC-V</a><ul>
+<li><a class="reference internal" href="#register-width">Register width</a></li>
+<li><a class="reference internal" href="#reading-register-names">Reading register names</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="risc-v">
+<h1>RISC-V<a class="headerlink" href="#risc-v" title="Link to this heading">¶</a></h1>
+<p>Gupje includes a RISC-V device stub. The companion <code class="docutils literal notranslate"><span class="pre">ghidra_assistant</span></code>
+library has separate RV32 and RV64 processor models. The width of a
+host model and the width of the values saved by a device are separate
+properties.</p>
+<section id="register-width">
+<h2>Register width<a class="headerlink" href="#register-width" title="Link to this heading">¶</a></h2>
+<p>In the base integer instruction sets, <strong>XLEN</strong> is the number of bits in
+an integer register. A register holds 32 bits in RV32I and 64 bits in
+RV64I. The value <code class="docutils literal notranslate"><span class="pre">1</span></code> looks the same in either case. Its printed value
+alone cannot tell you the width of the saved field.</p>
+<p>The device stub uses 32-bit loads and stores for integer state. The
+RV64 host model alone cannot establish that the device preserves full
+64-bit registers. Hardware behavior remains unverified here.</p>
+</section>
+<section id="reading-register-names">
+<h2>Reading register names<a class="headerlink" href="#reading-register-names" title="Link to this heading">¶</a></h2>
+<p>The same spelling can mean different things across architectures.
+RISC-V <code class="docutils literal notranslate"><span class="pre">x0</span></code> always reads as zero. ARM64 <code class="docutils literal notranslate"><span class="pre">X0</span></code> is a general-purpose
+register. Both architectures have a program counter, but their privilege
+models use different names.</p>
+<p>RISC-V describes machine (M), supervisor (S) and user (U) modes. Only
+machine mode is mandatory. The ARM64 exception level numbers do not
+give a one-to-one mapping to these modes.</p>
+<p>The RISC-V specifications describe the <a class="reference external" href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">RV32I register model</a>,
+the <a class="reference external" href="https://docs.riscv.org/reference/isa/unpriv/rv64.html">RV64I width changes</a>
+and the <a class="reference external" href="https://docs.riscv.org/reference/isa/priv/priv-intro.html">privilege levels</a>.</p>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="../arm_thumb/index.html"><small>← Previous</small>ARM Thumb Mode</a>
+        
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">RISC-V</a><ul>
+<li><a class="reference internal" href="#register-width">Register width</a></li>
+<li><a class="reference internal" href="#reading-register-names">Reading register names</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="../../_sources/architectures/riscv/index.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>

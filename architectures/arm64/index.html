@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  
+    <title>ARM64 &#8212; Gupje documentation</title>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fe63c2af" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sonar.css?v=afe37dbd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Exception context" href="aarch64_vbar.html" />
+    <link rel="prev" title="Nvidia Shield Tablet" href="../../targets/nvidia_shield.html" />
+  
+  <link rel="icon" href="../../_static/guppy.svg">
+  <script src="../../_static/sonar.js"></script>
+
+  </head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      
+      <details class="menu">
+        <summary aria-label="Navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        </summary>
+        <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ARM64</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger/arm64_debugger_storage.html">Debugger storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_configuration.html">System configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64_mmu.html">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+      </details>
+      
+      <a class="brand" href="../../index.html">
+        <img src="../../_static/guppy.svg" alt="" width="50" height="32">
+        Gupje <span>Documentation</span>
+      </a>
+      
+      <form class="find" role="search" action="../../search.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="q" placeholder="Search docs" aria-label="Search docs" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      
+      
+      <a class="repository" href="https://github.com/EljakimHerrewijnen/Gupje">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+      
+      <button class="appearance" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="reader wrap">
+    <nav class="chapters" aria-label="Main">
+  <a class="home-link" href="../../index.html">Documentation</a>
+  <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Gupje overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example targets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/rpi4.html">Raspberry Pi 4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../targets/nvidia_shield.html">Nvidia Shield Tablet</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architectures</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ARM64</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="aarch64_vbar.html">Exception context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger/arm64_debugger_storage.html">Debugger storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_configuration.html">System configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aarch64_mmu.html">Address translation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../arm/index.html">ARM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arm_thumb/index.html">ARM Thumb Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../riscv/index.html">RISC-V</a></li>
+</ul>
+
+</nav>
+    <div>
+      
+      <details class="sections">
+        <summary>On this page</summary>
+        <ul>
+<li><a class="reference internal" href="#">ARM64</a><ul>
+<li><a class="reference internal" href="#reading-a-stop">Reading a stop</a></li>
+<li><a class="reference internal" href="#exception-level-stepping">Exception-level stepping</a></li>
+<li><a class="reference internal" href="#arm64-reference">ARM64 reference</a></li>
+</ul>
+</li>
+</ul>
+
+      </details>
+      
+      <main id="main" role="main">
+        <div class="body">
+  <section id="arm64">
+<h1>ARM64<a class="headerlink" href="#arm64" title="Link to this heading">¶</a></h1>
+<p>Gupje’s ARM64 shellcode is a small assembly stub that runs on the same
+processor as the program being debugged. By the time the host sees a
+stop, the processor is already running the stub. Which register values
+still describe the interrupted program?</p>
+<section id="reading-a-stop">
+<h2>Reading a stop<a class="headerlink" href="#reading-a-stop" title="Link to this heading">¶</a></h2>
+<p>Consider an AArch64 program with the value <strong>7</strong> in register <code class="docutils literal notranslate"><span class="pre">X0</span></code>.
+Suppose the stub saves that value before the register changes. The host
+library, <code class="docutils literal notranslate"><span class="pre">ghidra_assistant</span></code>, can still display <strong>7</strong> from the saved copy
+while the processor uses the live register for something else.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/saved-value.drawio.svg"><img alt="The device saves the sample value 7. The host shows that saved value even when the current value of X0 is unknown." src="../../_images/saved-value.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The host sees a record of an earlier moment. This example assumes a
+fresh copy of X0.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The same distinction matters for the stack pointer, program counter (PC)
+and exception level (EL). Each describes a particular execution context.
+A field name on the host alone cannot establish when its value was saved.</p>
+</section>
+<section id="exception-level-stepping">
+<span id="arm64-exception-level-stepping"></span><h2>Exception-level stepping<a class="headerlink" href="#exception-level-stepping" title="Link to this heading">¶</a></h2>
+<p>A <strong>step</strong> asks where execution goes next. A <strong>stop</strong> is an observation
+of processor state. When an exception intervenes, the next PC can
+belong to a handler. Exception-level stepping considers both the next
+instruction and the level at which it executes.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">ghidra_assistant</span></code>, <code class="docutils literal notranslate"><span class="pre">ARM64ExceptionStepper</span></code> extends <code class="docutils literal notranslate"><span class="pre">ARM64Stepper</span></code>.
+Both live on the host. A predicted next PC describes what the host
+expects. A stop reports what the debugger observed.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../_images/exception-levels.drawio.svg"><img alt="Execution moves from application code at A in EL0 to the handler at H in EL1, then returns to the application at B in EL0." src="../../_images/exception-levels.drawio.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">One possible exception and return. A, H and B label code locations in
+a synthetic example.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Suppose the first stop is at <strong>A</strong>. What can the next stop tell us?</p>
+<ul class="simple">
+<li><p>A stop at <strong>H in EL1</strong> catches the handler. Its current PC identifies
+handler code. The saved return address describes where execution can
+resume.</p></li>
+<li><p>A stop at <strong>B in EL0</strong> puts both observations at EL0. The handler
+could have run between them. The two stops alone cannot tell us
+whether it did.</p></li>
+</ul>
+<p>An exception can also stay at the current level. A boot stage may span
+several level changes, and two boot stages may run at the same level.
+Which stops are visible depends on the device and the debugging session.</p>
+<p>The <a class="reference internal" href="aarch64_vbar.html#rpi4-arm64-exception-stepper"><span class="std std-ref">Raspberry Pi exception stepper</span></a>
+illustrates a different case. Two pieces of software share the same
+exception level, so the level alone cannot identify which one stopped.</p>
+</section>
+<section id="arm64-reference">
+<h2>ARM64 reference<a class="headerlink" href="#arm64-reference" title="Link to this heading">¶</a></h2>
+<span id="stack-pointers"></span><span id="arm-smc-calling-convention"></span><span id="setting-the-vector-base-address"></span><span id="vector-exception-levels"></span><span id="vector-tables-in-arm64"></span><ul class="simple" id="debugger-vbar-implementation">
+<li><p><a class="reference internal" href="aarch64_vbar.html"><span class="doc">Exception context</span></a> explains how the handler and the interrupted
+program can have different exception levels and stack pointers.</p></li>
+</ul>
+<ul class="simple" id="debugger-storage-overview-on-arm64">
+<li><p><a class="reference internal" href="debugger/arm64_debugger_storage.html"><span class="doc">Debugger storage</span></a> distinguishes
+a register value from a field in the saved record.</p></li>
+</ul>
+<ul class="simple" id="system-configuration">
+<li><p><a class="reference internal" href="system_configuration.html"><span class="doc">System configuration</span></a> explains why the level suffix matters
+when comparing system registers.</p></li>
+</ul>
+<span id="pagetable-entry"></span><span id="translation-table"></span><span id="translation-regime"></span><span id="single-level-pagetable-at-el3"></span><span id="memory-managment-unit-on-arm64"></span><ul class="simple" id="automatic-paging">
+<li><p><a class="reference internal" href="aarch64_mmu.html"><span class="doc">Address translation</span></a> shows how one virtual address can refer to different
+locations. The <a class="reference internal" href="aarch64_mmu.html#rpi4-arm64-paging"><span class="std std-ref">Raspberry Pi paging example</span></a>
+explains how to read a region layout.</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</div>
+      </main>
+      
+      <nav class="pager" aria-label="Related pages">
+        <a rel="prev" href="../../targets/nvidia_shield.html"><small>← Previous</small>Nvidia Shield Tablet</a>
+        <a rel="next" href="aarch64_vbar.html"><small>Next →</small>Exception context</a>
+      </nav>
+      
+    </div>
+    
+    <nav class="outline" aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+<li><a class="reference internal" href="#">ARM64</a><ul>
+<li><a class="reference internal" href="#reading-a-stop">Reading a stop</a></li>
+<li><a class="reference internal" href="#exception-level-stepping">Exception-level stepping</a></li>
+<li><a class="reference internal" href="#arm64-reference">ARM64 reference</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <span>
+    &#169; Copyright 2024, Eljakim.</span>
+      
+        <a href="../../_sources/architectures/arm64/index.rst.txt">View page source</a>
+      
+      <span>Built with <a href="https://www.sphinx-doc.org/">Sphinx</a></span>
+    </div>
+  </footer>
+
+  </body>
+</html>
